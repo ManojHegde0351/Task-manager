@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+
+  --card: #f1f5f9;
+  --card-foreground: #000000;
+
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+
+  --primary: #4f46e5; /* indigo */
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f5f9; /* slate */
+  --secondary-foreground: #000000;
+
+  --muted: #e5e7eb;
+  --muted-foreground: #000000;
+
+  --accent: #059669; /* emerald */
+  --accent-foreground: #ffffff;
+
+  --destructive: #f87171;
+  --destructive-foreground: #ffffff;
+
+  --border: #4f46e5; /* align borders/ring to primary for a crisp mobile look */
+  --input: #e5e7eb;
+  --ring: #4f46e5;
+
+  --chart-1: #4f46e5;
+  --chart-2: #059669;
+  --chart-3: #f1f5f9;
+  --chart-4: #f87171;
+  --chart-5: #e5e7eb;
+
+  --radius: 0.5rem;
+
+  --sidebar: #f1f5f9;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #4f46e5;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #059669;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #4f46e5;
+  --sidebar-ring: #4f46e5;
+}
+
+.dark {
+  --background: #0b0f1a;
+  --foreground: #ffffff;
+
+  --card: #0f172a;
+  --card-foreground: #ffffff;
+
+  --popover: #0f172a;
+  --popover-foreground: #ffffff;
+
+  --primary: #8b8cf8; /* lighter indigo for dark */
+  --primary-foreground: #0b0f1a;
+
+  --secondary: #111827;
+  --secondary-foreground: #ffffff;
+
+  --muted: #1f2937;
+  --muted-foreground: #cbd5e1;
+
+  --accent: #10b981; /* emerald */
+  --accent-foreground: #0b0f1a;
+
+  --destructive: #f87171;
+  --destructive-foreground: #0b0f1a;
+
+  --border: #1f2937;
+  --input: #1f2937;
+  --ring: #8b8cf8;
+
+  --chart-1: #8b8cf8;
+  --chart-2: #10b981;
+  --chart-3: #334155;
+  --chart-4: #f87171;
+  --chart-5: #64748b;
+
+  --sidebar: #0f172a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #8b8cf8;
+  --sidebar-primary-foreground: #0b0f1a;
+  --sidebar-accent: #10b981;
+  --sidebar-accent-foreground: #0b0f1a;
+  --sidebar-border: #1f2937;
+  --sidebar-ring: #8b8cf8;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Hide the Next.js/Vercel toolbar badge ("N") across the app */
+  [data-nextjs-toolbar],
+  #__next_toolbar,
+  .nextjs-toolbar,
+  .vercel-toolbar,
+  .vercel-toolbar-badge,
+  #vercel-toolbar,
+  #vercel-live-feedback,
+  #nextjs-portal {
+    display: none !important;
+  }
+}
+
+@layer utilities {
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 320ms ease-out both;
+  }
+  .animate-slide-up {
+    animation: slide-up 360ms ease-out both;
+  }
+  .animate-scale-in {
+    animation: scale-in 260ms ease-out both;
+  }
+
+  /* Respect prefers-reduced-motion: disable animations */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .animate-slide-up,
+    .animate-scale-in {
+      animation: none;
+    }
+  }
+}
